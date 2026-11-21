@@ -11,11 +11,17 @@ x-rails-env: &rails_env
   ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: ${ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT}
   SELF_HOSTED: "true"
   AUTH_PROVIDERS_SOURCE: db
+  AUTH_LOCAL_LOGIN_ENABLED: "false"
+  AUTH_LOCAL_ADMIN_OVERRIDE_ENABLED: "false"
+  AUTH_PASSKEY_LOGIN_ENABLED: "false"
   RAILS_FORCE_SSL: "false"
   RAILS_ASSUME_SSL: "false"
   DB_HOST: sure-postgres
   DB_PORT: 5432
   REDIS_URL: redis://redis:6379/1
+  APP_URL: https://sure.jafet.dev
+  APP_HOST: sure.jafet.dev
+  
 
 services:
   web:
