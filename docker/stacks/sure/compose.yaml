@@ -23,8 +23,9 @@ x-rails-env: &rails_env
   REDIS_URL: redis://redis:6379/1
   APP_URL: https://sure.jafet.dev
   APP_HOST: sure.jafet.dev
+  EXCHANGE_RATE_PROVIDER: yahoo_finance
+  SECURITIES_PROVIDER: yahoo_finance
   
-
 services:
   web:
     image: ghcr.io/we-promise/sure:0.7.6
