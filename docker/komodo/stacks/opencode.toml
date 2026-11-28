@@ -1,6 +1,6 @@
 [[stack]]
 name = "opencode"
-deploy = false
+deploy = true
 
 [stack.config]
 server = "Mycelia"
