@@ -1,6 +1,8 @@
 services:
   opencode:
-    image: ghcr.io/anomalyco/opencode:2.4.2@sha256:04c029de93349712b64cc7da6c8400b9ab3e03ca068b98cfe0df11688ba51a30
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: opencode
     restart: unless-stopped
     command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
@@ -8,7 +10,7 @@ services:
     environment:
       OPENCODE_PASSWORD: ${OPENCODE_PASSWORD}
     volumes:
-      - /home/jafet/git/homelab/docker/stacks/opencode/config:/root/.config/opencode
+      - ./config:/root/.config/opencode
       - /srv/opencode/workspace:/workspace
       - /srv/opencode/share:/root/.local/share/opencode
       - /srv/opencode/state:/root/.local/state/opencode
