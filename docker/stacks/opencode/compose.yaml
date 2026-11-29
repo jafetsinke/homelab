@@ -8,8 +8,8 @@ services:
     environment:
       OPENCODE_PASSWORD: ${OPENCODE_PASSWORD}
     volumes:
+      - /home/jafet/git/homelab/docker/stacks/opencode/config:/root/.config/opencode
       - /srv/opencode/workspace:/workspace
-      - /srv/opencode/config:/root/.config/opencode
       - /srv/opencode/share:/root/.local/share/opencode
       - /srv/opencode/state:/root/.local/state/opencode
       - /srv/opencode/cache:/root/.cache/opencode
