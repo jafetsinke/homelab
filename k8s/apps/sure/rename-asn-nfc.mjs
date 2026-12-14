@@ -7,8 +7,9 @@ const genericNames = new Set([
   'Mobile payment / NFC NFC EU (VPay), Europe',
   'Card not present payment NL (VISA), the Netherlands',
   'Card not present payment EU (VISA), Europe',
+  'POS Card Refund POS (Vpay)',
 ]);
-const searches = ['Mobile payment / NFC', 'Card not present payment'];
+const searches = ['Mobile payment / NFC', 'Card not present payment', 'POS Card Refund'];
 const processorPrefix = /^(CCV|BCK|C&M|SumUp|TMC|Zettle_|PayPal_|Mollie|Mol|SQ)\s*\*\s*/i;
 
 async function readConfig() {
