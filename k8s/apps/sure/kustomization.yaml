@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - cronjob.yaml
+  - secret.sops.yaml
+
+configMapGenerator:
+  - name: rename-scripts
+    options:
+      disableNameSuffixHash: true
+    files:
+      - rename-asn-nfc.mjs
+      - rename-abn-pos.mjs

@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: rename
+  namespace: sure
+spec:
+  schedule: "5 21 * * *"
+  timeZone: UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: rename
+              image: node:22-alpine
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  fail=0
+                  node /scripts/rename-asn-nfc.mjs --apply || fail=1
+                  node /scripts/rename-abn-pos.mjs --apply || fail=1
+                  exit "$fail"
+              envFrom:
+                - secretRef:
+                    name: sure
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 128Mi
+              volumeMounts:
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
+          volumes:
+            - name: scripts
+              configMap:
+                name: rename-scripts
