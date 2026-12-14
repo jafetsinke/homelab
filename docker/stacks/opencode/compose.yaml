@@ -10,7 +10,7 @@ services:
     environment:
       OPENCODE_PASSWORD: ${OPENCODE_PASSWORD}
     volumes:
-      - ./config:/root/.config/opencode
+      - ./config:/root/.config/opencode:ro
       - /srv/opencode/workspace:/workspace
       - /srv/opencode/share:/root/.local/share/opencode
       - /srv/opencode/state:/root/.local/state/opencode

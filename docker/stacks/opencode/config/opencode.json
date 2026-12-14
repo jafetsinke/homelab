@@ -29,6 +29,11 @@
       "effect": "deny"
     },
     {
+      "action": "sure_*delete*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
       "action": "opencode_list_mcp_resources",
       "resource": "sure",
       "effect": "deny"
