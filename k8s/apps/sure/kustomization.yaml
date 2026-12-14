@@ -8,6 +8,7 @@ resources:
 
 configMapGenerator:
   - name: rename-scripts
+    namespace: sure
     options:
       disableNameSuffixHash: true
     files:
