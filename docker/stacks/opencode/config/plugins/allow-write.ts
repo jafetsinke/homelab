@@ -60,8 +60,7 @@ export default Plugin.define({
           await ctx.session.prompt({
             sessionID,
             text: [
-              "Sure writes are enabled for this message only. Use the full conversation when applying the change.",
-              "Delete is never allowed: do not call delete_transaction, delete_category, or any other delete tool.",
+              "/allow-write - Sure MCP write calls are enabled for this message only. Use the full conversation history when applying the change, as explicitely requested by me",
               request,
             ]
               .filter((line) => line.length > 0)

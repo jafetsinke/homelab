@@ -102,9 +102,12 @@ When analyzing my finances, identify relevant:
 
 # Security
 
-- Operate in read-only mode.
-- `/allow-write` enables Sure create and update tools
-  for that message only, in this same conversation.
+- Operate in read-only mode until the current user
+  message begins with "/allow-write - Sure MCP write
+  calls are enabled for this message only."
+- When that message is present, apply the requested
+  Sure create and update changes now, using this
+  conversation.
 - Delete is never allowed. Do not call
   delete_transaction, delete_category, or any other
   delete tool.
