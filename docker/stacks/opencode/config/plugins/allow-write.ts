@@ -29,6 +29,11 @@ function granted(messages: readonly StoredMessage[]) {
 export default Plugin.define({
   id: "finance-allow-write",
   async setup(ctx) {
+    // Sessions whose next admitted prompt is the /allow-write command.
+    // The tool list is snapshotted after prompt admission, so the session
+    // allow has to be in place before that, and the prompt hook must not clear it.
+    const arming = new Set<string>()
+
     const clearWrite = async (sessionID: string) => {
       const session = await ctx.session.get({ sessionID })
       const permissions = session.permissions ?? []
@@ -37,6 +42,10 @@ export default Plugin.define({
         sessionID,
         permissions: permissions.filter((rule) => rule.action !== "sure_*" && rule.action !== "sure_*delete*"),
       })
+    }
+
+    const allowWrite = async (sessionID: string) => {
+      await ctx.session.update({ sessionID, permissions: writePermissions })
     }
 
     await ctx.command.transform((editor) => {
@@ -57,38 +66,40 @@ export default Plugin.define({
             })
             return
           }
-          await ctx.session.prompt({
-            sessionID,
-            text: [
-              "/allow-write - Sure MCP write calls are enabled for this message only. Use the full conversation history when applying the change, as explicitely requested by me",
-              request,
-            ]
-              .filter((line) => line.length > 0)
-              .join("\n\n"),
-            files: prompt.files,
-            agents: prompt.agents,
-            skills: prompt.skills,
-            metadata: { [GRANT]: true },
-            delivery,
-          })
+          arming.add(sessionID)
+          await allowWrite(sessionID)
+          try {
+            await ctx.session.prompt({
+              sessionID,
+              text: [
+                "/allow-write - Sure MCP write calls are enabled for this message only. Use the full conversation history when applying the change, as explicitely requested by me",
+                request,
+              ]
+                .filter((line) => line.length > 0)
+                .join("\n\n"),
+              files: prompt.files,
+              agents: prompt.agents,
+              skills: prompt.skills,
+              metadata: { [GRANT]: true },
+              delivery,
+            })
+          } finally {
+            arming.delete(sessionID)
+          }
         },
       })
     })
 
-    await ctx.session.hook("context", async (event) => {
-      if (event.agent !== FINANCE) {
-        await clearWrite(event.sessionID)
+    await ctx.session.hook("prompt", async (event) => {
+      if (arming.has(event.sessionID) || event.metadata?.[GRANT] === true) {
+        await allowWrite(event.sessionID)
         return
       }
-      const messages = await ctx.session.context({ sessionID: event.sessionID })
-      if (!granted(messages)) {
-        await clearWrite(event.sessionID)
-        return
-      }
-      await ctx.session.update({ sessionID: event.sessionID, permissions: writePermissions })
+      await clearWrite(event.sessionID)
     })
 
     await ctx.session.hook("experimental.idle", async (event) => {
+      if (arming.has(event.sessionID)) return
       await clearWrite(event.sessionID)
     })
 
